@@ -3,7 +3,7 @@
 window.STUDIO={
   name:'RAGEMATTER LABS',
   discord:'https://dc.gg/ragematterlabs',
-  url:'https://ragematter-labs.vercel.app/',
+  url:'https://ragematterlabs.onrender.com/',
   tagline:'Creating beyond expectations.',
   footline:'RAGEMATTER LABS // CREATING BEYOND EXPECTATIONS.',
   marquee:['RAGEMATTER LABS','CREATING BEYOND EXPECTATIONS','INDEPENDENT ROBLOX STUDIO'],

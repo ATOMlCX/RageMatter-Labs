@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ragematter-labs.vercel.app/sitemap.xml
+Sitemap: https://ragematterlabs.onrender.com/sitemap.xml
