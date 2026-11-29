@@ -14,10 +14,27 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Archivo:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
-<script>(function(){var off=false;try{off=localStorage.getItem('rm-motion')==='off'}catch(e){}
-if(off)document.documentElement.classList.add('motion-off');
-var mm=window.matchMedia.bind(window);
-window.matchMedia=function(q){var r=mm(q);if(/prefers-reduced-motion/.test(q)){return{matches:off,media:q,onchange:null,addEventListener:function(){},removeEventListener:function(){},addListener:function(){},removeListener:function(){},dispatchEvent:function(){return false}}}return r}})();</script>
+<script>(function(){var d=document.documentElement,os=false,pref=null;
+/* Motion = OS "reduce motion" preference combined with the visible MOTION toggle.
+   Toggle saved as 'off' -> always reduced. Saved as 'on' -> user opted in to motion.
+   Nothing saved -> follow the OS. The bundle reads window.__RM() instead of matchMedia. */
+try{os=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+try{pref=localStorage.getItem('rm-motion')}catch(e){}
+var off=pref==='off'||(pref!=='on'&&os);
+if(off)d.classList.add('motion-off');
+window.__RM=function(){return off};
+/* route name -> real URL */
+window.__RH=function(s){return s==='home'?'/':s==='not-found'?'/404.html':'/'+(s==='cruising-the-sea'?'projects/cruising-the-sea':s)+'/'};
+/* keep canonical + og:url in step with the client-side route */
+window.__HC=function(t){var u='https://ragematterlabs.onrender.com'+__RH(t),c=document.head.querySelector('link[rel="canonical"]'),q=document.head.querySelector('meta[property="og:url"]');if(c)c.setAttribute('href',u);if(q)q.setAttribute('content',u)};
+/* long intro: once per 7 days per browser; add ?intro to the URL to replay it */
+window.__introSeen=function(){try{if(/[?&]intro\b/.test(location.search))return false;var t=+localStorage.getItem('rm-intro-seen')||0,seen=Date.now()-t<6048e5;localStorage.setItem('rm-intro-seen',String(Date.now()));return seen}catch(e){return false}};
+/* old #hash links (#projects etc.) -> real URLs */
+var h=(location.hash||'').slice(1);
+if(/^(projects|members|cruising-the-sea|home)$/.test(h)&&(location.pathname==='/'||location.pathname==='/index.html')){history.replaceState({},'',__RH(h))}
+window.addEventListener('hashchange',function(){var x=(location.hash||'').slice(1);if(/^(projects|members|cruising-the-sea|home)$/.test(x)){history.replaceState({},'',__RH(x));window.dispatchEvent(new PopStateEvent('popstate'))}});
+})();
+</script>
 <link rel="stylesheet" href="/style.css">
 <style>
 :root{color-scheme:dark}html,body{margin:0;background:#06070C}
@@ -30,6 +47,7 @@ window.matchMedia=function(q){var r=mm(q);if(/prefers-reduced-motion/.test(q)){r
 @media (max-width:899px){.cell.discord{display:none}}
 @media (max-width:599px){.nfmain .btn{flex:1 1 100%}}
 @media (max-width:379px){.mega{font-size:clamp(46px,17vw,64px)}}
+@media (prefers-reduced-motion:reduce){.w{animation:none!important}}
 </style>
 </head>
 <body>
@@ -39,11 +57,12 @@ window.matchMedia=function(q){var r=mm(q);if(/prefers-reduced-motion/.test(q)){r
 <g class="w w0"><path fill="#2B3BFF" d="M0 500 q60.0 -22 120 0 q60.0 22 120 0 q60.0 -22 120 0 q60.0 22 120 0 q60.0 -22 120 0 q60.0 22 120 0 q60.0 -22 120 0 q60.0 22 120 0 q60.0 -22 120 0 q60.0 22 120 0 q60.0 -22 120 0 q60.0 22 120 0 q60.0 -22 120 0 q60.0 22 120 0 q60.0 -22 120 0 q60.0 22 120 0 q60.0 -22 120 0 q60.0 22 120 0 q60.0 -22 120 0 q60.0 22 120 0 q60.0 -22 120 0 q60.0 22 120 0 q60.0 -22 120 0 q60.0 22 120 0 q60.0 -22 120 0 q60.0 22 120 0 V900 H0Z"/></g><g class="w w1"><path fill="#2030E0" d="M0 570 q70.0 -25 140 0 q70.0 25 140 0 q70.0 -25 140 0 q70.0 25 140 0 q70.0 -25 140 0 q70.0 25 140 0 q70.0 -25 140 0 q70.0 25 140 0 q70.0 -25 140 0 q70.0 25 140 0 q70.0 -25 140 0 q70.0 25 140 0 q70.0 -25 140 0 q70.0 25 140 0 q70.0 -25 140 0 q70.0 25 140 0 q70.0 -25 140 0 q70.0 25 140 0 q70.0 -25 140 0 q70.0 25 140 0 q70.0 -25 140 0 q70.0 25 140 0 V900 H0Z"/></g><g class="w w2"><path fill="#1822B4" d="M0 640 q80.0 -28 160 0 q80.0 28 160 0 q80.0 -28 160 0 q80.0 28 160 0 q80.0 -28 160 0 q80.0 28 160 0 q80.0 -28 160 0 q80.0 28 160 0 q80.0 -28 160 0 q80.0 28 160 0 q80.0 -28 160 0 q80.0 28 160 0 q80.0 -28 160 0 q80.0 28 160 0 q80.0 -28 160 0 q80.0 28 160 0 q80.0 -28 160 0 q80.0 28 160 0 q80.0 -28 160 0 q80.0 28 160 0 V900 H0Z"/></g><g class="w w3"><path fill="#111A88" d="M0 710 q90.0 -31 180 0 q90.0 31 180 0 q90.0 -31 180 0 q90.0 31 180 0 q90.0 -31 180 0 q90.0 31 180 0 q90.0 -31 180 0 q90.0 31 180 0 q90.0 -31 180 0 q90.0 31 180 0 q90.0 -31 180 0 q90.0 31 180 0 q90.0 -31 180 0 q90.0 31 180 0 q90.0 -31 180 0 q90.0 31 180 0 q90.0 -31 180 0 q90.0 31 180 0 V900 H0Z"/></g><g class="w w4"><path fill="#0B1160" d="M0 780 q100.0 -34 200 0 q100.0 34 200 0 q100.0 -34 200 0 q100.0 34 200 0 q100.0 -34 200 0 q100.0 34 200 0 q100.0 -34 200 0 q100.0 34 200 0 q100.0 -34 200 0 q100.0 34 200 0 q100.0 -34 200 0 q100.0 34 200 0 q100.0 -34 200 0 q100.0 34 200 0 q100.0 -34 200 0 q100.0 34 200 0 V900 H0Z"/></g>
 </svg>
 <header class="nav"><nav aria-label="Primary">
-<a class="cell brand" href="/">RAGEMATTER LABS</a>
+<a class="cell brand" href="/"><img class="logo-nav" src="/assets/brand/ragematter-labs-logo-small.png" width="240" height="134" alt="RageMatter Labs logo"></a>
 <a class="cell discord wipe hot" href="https://dc.gg/ragematterlabs" target="_blank" rel="noopener noreferrer">JOIN THE DISCORD ↗</a>
 </nav></header>
 <main id="app" class="gut">
 <div class="nfmain">
+<img class="mlogo" src="/assets/brand/ragematter-labs-logo.png" width="720" height="401" alt="RageMatter Labs logo" style="width:min(300px,100%)">
 <p class="mono hot-t">[ SIGNAL LOST // 404 ]</p>
 <h1 class="mega" aria-label="Error 404, page not found">ERROR&nbsp;<em>404</em></h1>
 <p class="lead">This page drifted off the map. The link may be old, or the page never existed.</p>

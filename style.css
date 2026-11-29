@@ -488,3 +488,39 @@ html.motion-off .target-cursor{display:none!important}
   .row .role{font-size:clamp(28px,9vw,40px)}
 }
 .steps,.how,.fgrid,.roles,.clist{padding:0;margin-left:0;margin-right:0}
+
+/* ---- official logo ---- */
+.cell.brand{padding:0 12px;overflow:visible}
+.cell.brand::before{display:none}
+.logo-nav{display:block;height:46px;width:auto;max-width:100%;aspect-ratio:240/134}
+.cell.brand:focus-visible,.fbrand a:focus-visible{outline:2px solid var(--flare);outline-offset:-4px}
+.fbrand{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;min-width:0}
+.fbrand a{display:block;flex:none}
+.logo-foot{display:block;height:40px;width:auto;aspect-ratio:240/134}
+.mlogo{display:block;width:min(360px,100%);height:auto;aspect-ratio:720/401;border:2px solid var(--ink);background:#030507}
+@media (max-width:379px){.logo-nav{height:40px}.logo-foot{height:36px}}
+
+/* ---- v4: review fixes ---- */
+/* OS preference works even before JS adds html.motion-off */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.target-cursor{display:none!important}}
+.lede{max-width:46ch;margin:0 0 18px;background:var(--ink);padding:.6em .8em;font:400 clamp(15px,1.5vw,19px)/1.45 var(--font-body);color:var(--bone)}
+body.blank .open .lede{visibility:hidden}
+/* touch targets >= 44px */
+.nav .cell.menu,.motion-toggle,.drawer a,.foot nav a,.btn,.backlink{min-height:44px}
+.motion-toggle,.foot nav a,.backlink,.fbrand a{display:inline-flex;align-items:center}
+.fbrand a{min-height:44px}
+.drawer a:focus-visible,.nav a:focus-visible,.nav button:focus-visible{outline:3px solid var(--flare);outline-offset:-3px}
+.skip:focus-visible{outline:3px solid var(--flare);outline-offset:3px}
+/* static first paint / no-JS content (replaced when the app mounts) */
+.ssr{max-width:1100px;margin:0 auto;padding:20px clamp(16px,4vw,40px) 56px;color:var(--bone);font:400 17px/1.55 var(--font-body)}
+.ssr a{color:var(--flare)}.ssr a:hover{color:var(--bone)}
+.ssr h1{font:900 clamp(40px,9vw,96px)/.92 var(--font-display);text-transform:uppercase;margin:.4em 0 .2em}
+.ssr h2{font:900 clamp(26px,4vw,44px)/1 var(--font-display);text-transform:uppercase;margin:1.6em 0 .5em;border-bottom:2px solid var(--bone);padding-bottom:8px}
+.ssr h3{font:800 20px/1.1 var(--font-display);text-transform:uppercase;margin:1.2em 0 .2em}
+.ssr header,.ssr footer{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.ssr nav{display:flex;flex-wrap:wrap;gap:8px 20px;font:500 13px var(--font-mono);letter-spacing:.14em;text-transform:uppercase}
+.ssr nav a{min-height:44px;display:inline-flex;align-items:center}
+.ssr img{max-width:100%;height:auto;display:block}
+.ssr ul{padding-left:1.1em}.ssr p{max-width:62ch}
+.ssr .btnl{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;background:var(--flare);color:var(--ink);font:800 16px var(--font-display);letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
+.ssr .btnl:hover{background:var(--bone);color:var(--ink)}
