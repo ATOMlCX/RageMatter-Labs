@@ -350,7 +350,7 @@ body.blank .nav .cell{visibility:hidden}
 body.blank .open .metarow,body.blank .open .gridlines,body.blank .open .side{visibility:hidden}
 body.blank #view>div>*:not(.open){visibility:hidden}
 .falling{transition:none!important;will-change:transform}
-.tball{position:fixed;z-index:95;pointer-events:none;transform-origin:50% 50%;transform:scale(0)}
+.tball{position:fixed;z-index:95;pointer-events:none;transform-origin:50% 50%;transform:scale(.94)}
 .tball .disc{position:absolute;inset:0;border-radius:50%;background:var(--ink);border:4px solid var(--flare);box-sizing:border-box}
 .tball span{position:absolute;left:0;top:0;font-family:var(--font-display);font-weight:800;font-size:clamp(15px,1.7vw,22px);letter-spacing:.02em;color:var(--bone);white-space:nowrap;will-change:transform,opacity}
 .tball span.hot{color:var(--flare)}
@@ -524,3 +524,25 @@ body.blank .open .lede{visibility:hidden}
 .ssr ul{padding-left:1.1em}.ssr p{max-width:62ch}
 .ssr .btnl{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;background:var(--flare);color:var(--ink);font:800 16px var(--font-display);letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
 .ssr .btnl:hover{background:var(--bone);color:var(--ink)}
+
+/* ---- motion refinement: keep RageMatter's edge, remove needless work ---- */
+@media (hover: none), (pointer: coarse) {
+  .target-cursor{display:none!important}
+  #sea{opacity:.55!important}
+  .craft>div:hover h3,.panel:hover h2,.choice:hover h3,.row:hover .role,.closeq:hover span,.frame:hover .cx{transform:none}
+  .wordmark .lab:hover{background:var(--bone)}
+}
+@media (hover: hover) and (pointer: fine) {
+  .stamp:hover{transform:translateY(-2px)}
+  .wordmark .lab:hover{background:var(--flare)}
+}
+/* Keep the cursor away from the oversized hero wordmark and stamp. */
+.open .wordmark{isolation:isolate}
+.open .wordmark .stamp{position:relative;z-index:2}
+/* Reduced motion retains legible color/opacity feedback but drops travel and bounce. */
+@media (prefers-reduced-motion: reduce) {
+  * , *::before, *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.18s!important;scroll-behavior:auto!important}
+  .target-cursor{display:none!important}
+  .intro,.swarm,.tball{display:none!important}
+  .stmt .sw,.craft>div h3,.panel h2,.choice h3,.closeq span,.row .role,.frame .cx{transform:none!important}
+}
