@@ -39,7 +39,7 @@
 try{os=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
 try{pref=localStorage.getItem('rm-motion')}catch(e){}
 var off=pref==='off'||(pref!=='on'&&os);
-if(off)d.classList.add('motion-off');
+if(off)d.classList.add('motion-off');if(pref==='on')d.classList.add('motion-on');window.__RMOS=os&&pref===null;
 window.__RM=function(){return off};
 /* route name -> real URL */
 window.__RH=function(s){return s==='home'?'/':s==='not-found'?'/404.html':'/'+(s==='cruising-the-sea'?'projects/cruising-the-sea':s)+'/'};
@@ -63,5 +63,8 @@ window.addEventListener('hashchange',function(){var x=(location.hash||'').slice(
 <script charset="utf-8" src="/app.js"></script>
 <script src="/analytics.js" defer></script>
 <script src="/a11y.js" defer></script>
+<script src="/fx2.js" defer></script>
+<script src="/mnote.js" defer></script>
+<script src="/fx3.js" defer></script>
 </body>
 </html>

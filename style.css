@@ -546,3 +546,27 @@ body.blank .open .lede{visibility:hidden}
   .intro,.swarm,.tball{display:none!important}
   .stmt .sw,.craft>div h3,.panel h2,.choice h3,.closeq span,.row .role,.frame .cx{transform:none!important}
 }
+
+/* v10 selective merge: lightweight pointer tilt, stable stamp text, and fine-pointer hover guard */
+.x3d{transform-origin:50% 60%}
+.wordmark.x3d{transform-origin:0 60%}
+.x3d.live{will-change:transform}
+@media (min-width:1000px) and (hover:hover) and (pointer:fine){
+  .x3d{text-shadow:3px 3px 0 var(--flare),6px 6px 0 var(--cobalt)}
+  .x3d .side,.x3d .side *,.x3d .tagline{text-shadow:none!important}
+}
+html.motion-off .x3d{transform:none!important;will-change:auto}
+@media not all and (hover:hover) and (pointer:fine){
+  .craft>div:hover h3,.panel:hover h2,.frame:hover .cx,.choice:is(:hover,:focus-visible) h3,.closeq:hover span,.row:is(:hover,:focus-visible) .role,.stamp:hover{transform:none!important}
+  :is(a,button,.row,.choice):is(:hover,:focus-visible) .roll>span{transform:none!important}
+  .mega:hover{animation:none!important}
+}
+@media not all and (min-width:1000px) and (hover:hover) and (pointer:fine){
+  .choice{transition:none!important}
+  .split:has(.choice.a:is(:hover,:focus-visible)) .a,.split:has(.choice.b:is(:hover,:focus-visible)) .b,
+  .split:has(.choice.a:is(:hover,:focus-visible)) .b,.split:has(.choice.b:is(:hover,:focus-visible)) .a{flex-basis:50%!important}
+}
+@keyframes stampin{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.stamp.sc-run{animation:stampin .45s steps(6,end) 1}
+html.motion-off .stamp.sc-run{animation:none}
+
